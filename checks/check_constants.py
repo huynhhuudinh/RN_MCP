@@ -25,7 +25,8 @@ num = mp.nsum(lambda n: pi(n) * n * (n - 1) / (e**n - 1), [1, mp.inf])
 den = mp.nsum(lambda n: pi(n) * n**2 / (e**n - 1), [1, mp.inf])
 print('t_{1/2}                         =', mp.nstr(0.5 * num / den, 12), '(manuscript: 0.171123)')
 
-# Theorem 5: spacing gap versus local cost
+# Theorem 5: spacing gap versus local cost; the admissible bound on h is the
+# range 0 < h < 0.881 stated after Theorem 5 and in Table 2
 gap = e**-1 * (2 - mp.log(4))
 print('gap bound exp(-1)(2 - log 4)    =', mp.nstr(gap, 12))
 print('h^2/(2(e-1)) at h = 1/2         =', mp.nstr(0.25 / (2 * (e - 1)), 12))
@@ -33,6 +34,7 @@ print('admissible h bound              =', mp.nstr(mp.sqrt(2 * (e - 1) * gap), 1
 for j in (2, 3, 4):
     d = mp.nsum(lambda n: pi(n) * (log_v(n, 2) - log_v(j * n, 2 * j)), [1, mp.inf])
     print(f'A_{j}({2 * j}) - A_1(2)                 =', mp.nstr(d, 12))
+# Discussion: limit of c_T in the reversal family
 print('limit of c_T                    =', mp.nstr(1 / (1 + 1 / (1 - e**-1)), 12), '(manuscript: 0.3873)')
 
 # Theorem 3: low-abundance example
