@@ -2,7 +2,7 @@
 import csv,math
 import mpmath as mp
 from pathlib import Path
-with (Path(__file__).resolve().parent / 'results' / 'many_visits.csv').open() as stream:
+with (Path(__file__).resolve().parent / 'many_visits.csv').open() as stream:
  rows=list(csv.DictReader(stream))
 for t in (2,7,75,100,400):
  mp.mp.dps=t+80

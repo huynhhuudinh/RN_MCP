@@ -1,5 +1,5 @@
 """Reproduce the manuscript's population KL calculations, CSV files and figure.
-Run with Python 3, NumPy, SciPy and Matplotlib. Outputs are written to results/.
+Run with Python 3, NumPy, SciPy and Matplotlib in this directory.
 """
 from pathlib import Path
 import csv
@@ -13,7 +13,6 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'results'
 T_VALUES = [2, 3, 5, 7, 12, 20, 35, 50, 75, 100, 200, 400]
 BOUNDS = np.log([[1e-5, 80.0], [0.003, 6.0]])
 TAIL = 1e-16
@@ -86,8 +85,7 @@ def fit(t, true_mu, p0, c):
 
 
 def save_csv(name, rows):
-    OUT.mkdir(exist_ok=True)
-    with (OUT/name).open('w', newline='') as f:
+    with (ROOT/name).open('w', newline='') as f:
         out = csv.DictWriter(f, fieldnames=list(rows[0]))
         out.writeheader()
         out.writerows(rows)
@@ -142,8 +140,7 @@ def plot_fits(all_rows):
     ticks=[2, 5, 12, 35, 75, 200, 400]
     axs[1].set_xticks(ticks, [str(x) for x in ticks])
     fig.tight_layout()
-    OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT/'finite_visit_bias.pdf', bbox_inches='tight')
+    fig.savefig(ROOT/'finite_visit_bias.pdf', bbox_inches='tight')
     plt.close(fig)
 
 
